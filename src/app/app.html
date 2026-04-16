@@ -1,0 +1,66 @@
+<div class="h-screen w-screen bg-bg text-text-primary font-sans overflow-hidden relative p-2.5 grid grid-cols-[280px_1fr] grid-rows-[60px_1fr_40px] gap-2.5">
+  <div class="scanlines"></div>
+  
+  <!-- Header -->
+  <header class="col-span-2 border border-accent-cyan/10 bg-terminal/40 px-6 flex items-center shadow-[0_0_20px_rgba(0,242,255,0.05)] z-10">
+    <h1 class="text-[16px] font-bold tracking-[3px] text-accent-cyan font-mono">GHOST_NETWORK // ARCHIVE_V.2026</h1>
+  </header>
+
+  <!-- Left Sidebar -->
+  <aside class="col-start-1 border border-white/5 bg-black/40 flex flex-col p-6 z-10 overflow-y-auto">
+    <div class="text-[10px] uppercase text-text-dim mb-4 tracking-[2px] font-mono opacity-50">Navigation</div>
+    
+    <button 
+      class="nav-item mb-2"
+      [class.active]="activeTab() === 'ghost-channel'"
+      (click)="activeTab.set('ghost-channel')"
+    >
+      <mat-icon class="text-[18px] w-[18px] h-[18px]">description</mat-icon>
+      <span>Ghost Channel</span>
+    </button>
+    <button 
+      class="nav-item mb-6"
+      [class.active]="activeTab() === 'video-generator'"
+      (click)="activeTab.set('video-generator')"
+    >
+      <mat-icon class="text-[18px] w-[18px] h-[18px]">movie</mat-icon>
+      <span>Ghost MV</span>
+    </button>
+
+    <div class="text-[10px] uppercase text-text-dim mb-4 tracking-[2px] font-mono opacity-50">Memory Fragments</div>
+    <div class="file-item">
+      <mat-icon class="text-[16px] w-[16px] h-[16px] opacity-70">description</mat-icon>
+      <span>Memory_ID_001.txt</span>
+    </div>
+    <div class="file-item">
+      <mat-icon class="text-[16px] w-[16px] h-[16px] opacity-70">description</mat-icon>
+      <span>Digital_Afterlife_EULA.pdf</span>
+    </div>
+    <div class="file-item mt-4">
+      <mat-icon class="text-[16px] w-[16px] h-[16px] text-accent-amber opacity-70">folder</mat-icon>
+      <span>Root_Cache / Corrupted</span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="col-start-2 border border-white/5 bg-black/20 flex flex-col z-10 relative overflow-hidden">
+    @if (activeTab() === 'ghost-channel') {
+      <app-ghost-channel (openGhostMv)="activeTab.set('video-generator')" />
+    }
+    @if (activeTab() === 'video-generator') {
+      <app-video-generator />
+    }
+  </main>
+
+  <!-- Footer -->
+  <footer class="col-span-2 border-t border-white/5 flex items-center justify-between px-6 text-[9px] text-text-dim font-mono z-10 bg-black/40">
+    <div class="flex gap-8">
+      <div>AI_STUDIO // GEMINI_LOG_SYNC: <span class="text-accent-cyan">SUCCESS</span></div>
+      <div>USER: <span class="text-text-primary">BEREAVED_SEEKER_01</span></div>
+    </div>
+    <div class="flex gap-8">
+      <div>SERVER_LOC: <span class="text-text-primary">TH_REGION_SOUTH</span></div>
+      <div>CLOCK: <span class="text-accent-amber">00:00:42</span></div>
+    </div>
+  </footer>
+</div>
